@@ -1,0 +1,2834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grocery Demand Pulse — Inventory Intelligence &amp; Stock Command Center (INR)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    /* -------------------------------------------------------------
+       Warm Off-White & Golden Amber / Mustard Yellow Palette
+       Soft warm ivory background, rich golden yellow accents,
+       warm cream surfaces, deep stone charcoal text,
+       and INR (₹) retail financial calculations.
+    -------------------------------------------------------------- */
+    :root {
+      --bg: #faf7f2;                /* Warm soft ivory / off-white */
+      --bg-surface: #f4efe6;        /* Subtle warm cream base */
+      --card-bg: #ffffff;           /* Clean warm white cards */
+      --card-bg-elevated: #fbf9f4;  /* Warm ivory sub-panels */
+      --card-hover: #fdfbf7;
+      
+      --border: #e6dfd3;            /* Soft warm sandstone border */
+      --border-highlight: #d8cebf;
+      --border-focus: #d97706;      /* Golden amber focus */
+
+      --text: #1c1917;              /* Deep warm charcoal */
+      --text-muted: #57534e;        /* Warm stone gray */
+      --text-subtle: #78716c;       /* Micro labels */
+
+      /* Warm Amber / Golden Yellow Identity */
+      --yellow-primary: #d97706;    /* Rich Golden Amber */
+      --yellow-hover: #b45309;      /* Deep Honey Amber */
+      --yellow-light: #fffbeb;      /* Warm soft yellow cream */
+      --yellow-subtle: #fef3c7;     /* Light gold tint */
+      --yellow-border: #fde68a;     /* Soft amber border */
+      --yellow-badge: #78350f;
+
+      /* Semantic Signals */
+      --risk-high: #dc2626;         /* Critical Red */
+      --risk-high-bg: #fef2f2;
+      --risk-high-border: #fecaca;
+
+      --risk-med: #d97706;          /* Warning Golden Amber */
+      --risk-med-bg: #fffbeb;
+      --risk-med-border: #fde68a;
+
+      --risk-low: #059669;          /* Safe Emerald */
+      --risk-low-bg: #ecfdf5;
+      --risk-low-border: #a7f3d0;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-xl: 18px;
+
+      --shadow-xs: 0 1px 2px 0 rgba(41, 37, 36, 0.04);
+      --shadow-sm: 0 2px 4px 0 rgba(41, 37, 36, 0.06), 0 1px 2px -1px rgba(41, 37, 36, 0.04);
+      --shadow-md: 0 6px 12px -2px rgba(41, 37, 36, 0.07), 0 3px 6px -3px rgba(41, 37, 36, 0.05);
+      --shadow-lg: 0 12px 24px -4px rgba(41, 37, 36, 0.09), 0 4px 8px -4px rgba(41, 37, 36, 0.04);
+
+      --font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ---------------- Header & Command Bar ---------------- */
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(8px);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      background: var(--yellow-primary);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(217, 119, 6, 0.25);
+    }
+    .brand-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .brand-subtitle {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--yellow-primary);
+      display: block;
+    }
+
+    /* Navigation Links */
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+    @media (min-width: 960px) {
+      .nav-links { display: flex; }
+    }
+    .nav-item {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-item:hover, .nav-item.active {
+      color: var(--yellow-primary);
+      background: var(--yellow-light);
+    }
+
+    /* Header Actions */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--yellow-light);
+      color: var(--yellow-badge);
+      border: 1px solid var(--yellow-border);
+      text-decoration: none;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--yellow-primary);
+      box-shadow: 0 0 6px rgba(217, 119, 6, 0.4);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--yellow-primary);
+      color: #ffffff;
+      box-shadow: 0 2px 4px rgba(217, 119, 6, 0.2);
+    }
+    .btn-primary:hover {
+      background: var(--yellow-hover);
+    }
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-outline:hover {
+      background: var(--yellow-light);
+      border-color: var(--yellow-border);
+      color: var(--yellow-primary);
+    }
+    .btn-danger {
+      background: var(--risk-high);
+      color: #ffffff;
+    }
+    .btn-danger:hover {
+      background: #b91c1c;
+    }
+    .btn-export {
+      background: var(--yellow-light);
+      color: var(--yellow-badge);
+      border: 1px solid var(--yellow-border);
+    }
+    .btn-export:hover {
+      background: var(--yellow-subtle);
+    }
+    .btn-sm {
+      padding: 5px 12px;
+      font-size: 12px;
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    /* Page Layout */
+    .page-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    /* ---------------- FIRST SECTION: Model Intelligence & Final Linear Regression Map ---------------- */
+    .model-intel-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .model-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .model-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .model-pill strong { color: var(--text); font-weight: 700; }
+    .model-pill.primary {
+      background: var(--yellow-light);
+      border-color: var(--yellow-border);
+      color: var(--yellow-badge);
+    }
+    .model-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (min-width: 900px) {
+      .model-metrics-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .model-metric-card {
+      background: var(--card-bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .model-metric-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .model-metric-val {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .model-metric-sub {
+      font-size: 11px;
+      color: var(--text-subtle);
+      margin-top: 4px;
+    }
+    .model-compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .model-compare-table th {
+      background: var(--bg-surface);
+      text-align: left;
+      padding: 9px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+    }
+    .model-compare-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+    .model-compare-table tr:last-child td { border-bottom: none; }
+    .reg-equation-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--yellow-light);
+      border: 1px solid var(--yellow-border);
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+      font-size: 12px;
+    }
+    .reg-equation-code {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: var(--yellow-badge);
+    }
+    .reg-map-box {
+      position: relative;
+      height: 340px;
+      width: 100%;
+    }
+
+    /* ---------------- SECTION A: Overview Cards ---------------- */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    @media (min-width: 640px) {
+      .overview-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .overview-grid { grid-template-columns: repeat(6, 1fr); }
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.15s ease;
+      box-shadow: var(--shadow-xs);
+    }
+    .stat-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--yellow-primary);
+      box-shadow: var(--shadow-sm);
+    }
+    .stat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .stat-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+    .stat-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--yellow-light);
+      color: var(--yellow-primary);
+    }
+    .stat-num {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      font-family: var(--font-mono);
+    }
+    .stat-footer {
+      font-size: 11px;
+      color: var(--text-subtle);
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .stat-footer .hint {
+      color: var(--yellow-primary);
+      font-weight: 700;
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+    .stat-card:hover .stat-footer .hint { opacity: 1; }
+
+    /* Risk Color Highlights on Cards */
+    .stat-card.risk-high-card {
+      border-left: 3px solid var(--risk-high);
+    }
+    .stat-card.risk-high-card .stat-num { color: var(--risk-high); }
+    .stat-card.risk-high-card .stat-icon { background: var(--risk-high-bg); color: var(--risk-high); }
+
+    .stat-card.risk-med-card {
+      border-left: 3px solid var(--yellow-primary);
+    }
+    .stat-card.risk-med-card .stat-num { color: var(--yellow-primary); }
+    .stat-card.risk-med-card .stat-icon { background: var(--yellow-light); color: var(--yellow-primary); }
+
+    .stat-card.risk-low-card {
+      border-left: 3px solid var(--risk-low);
+    }
+    .stat-card.risk-low-card .stat-num { color: var(--risk-low); }
+    .stat-card.risk-low-card .stat-icon { background: var(--risk-low-bg); color: var(--risk-low); }
+
+    /* ---------------- SECTION B: Prediction Form & Live Results ---------------- */
+    .prediction-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 1040px) {
+      .prediction-grid { grid-template-columns: 440px 1fr; }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow: var(--shadow-xs);
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-title-wrap h2 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-title-wrap h2 svg { color: var(--yellow-primary); }
+    .card-title-wrap p {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Form Inputs */
+    .form-group {
+      margin-bottom: 15px;
+      position: relative;
+    }
+    .form-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .form-label .hint {
+      font-size: 11px;
+      color: var(--text-subtle);
+    }
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      font-family: var(--font);
+      font-size: 13px;
+      color: var(--text);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      outline: none;
+      transition: all 0.15s;
+    }
+    .form-control:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.12);
+    }
+
+    /* Autocomplete Dropdown */
+    .search-box { position: relative; }
+    .search-results {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      max-height: 220px;
+      overflow-y: auto;
+      margin-top: 4px;
+      z-index: 60;
+      display: none;
+    }
+    .search-item {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+    .search-item:last-child { border-bottom: none; }
+    .search-item:hover { background: var(--yellow-light); }
+    .stock-code-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text-muted);
+    }
+
+    .quick-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .quick-chip {
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--yellow-light);
+      color: var(--yellow-badge);
+      padding: 3px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+      border: 1px solid var(--yellow-border);
+      transition: all 0.1s;
+    }
+    .quick-chip:hover {
+      background: var(--yellow-subtle);
+      border-color: var(--yellow-primary);
+    }
+
+    /* Range Slider */
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    input[type=range] {
+      flex: 1;
+      height: 6px;
+      accent-color: var(--yellow-primary);
+      cursor: pointer;
+    }
+    .slider-val {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--yellow-primary);
+      min-width: 52px;
+      text-align: right;
+    }
+
+    /* Result Panel States */
+    .result-empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 420px;
+      text-align: center;
+      padding: 24px;
+      background: var(--card-bg-elevated);
+      border: 2px dashed var(--border);
+      border-radius: var(--radius-lg);
+    }
+    .result-empty-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--yellow-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--yellow-primary);
+      margin-bottom: 12px;
+    }
+
+    .result-content { display: none; }
+
+    .result-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      background: var(--yellow-light);
+      border: 1px solid var(--yellow-border);
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+    }
+    .prod-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .abc-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: #ffffff;
+      color: var(--yellow-badge);
+      border: 1px solid var(--yellow-border);
+    }
+
+    /* Depletion Timeline & Stockout Countdown Box */
+    .depletion-box {
+      background: var(--card-bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .depletion-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .doc-pill {
+      font-family: var(--font-mono);
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .runout-date {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .gap-alert {
+      font-size: 12px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+    .gap-alert.gap-danger {
+      background: var(--risk-high-bg);
+      border: 1px solid var(--risk-high-border);
+      color: #991b1b;
+    }
+    .gap-alert.gap-warning {
+      background: var(--yellow-light);
+      border: 1px solid var(--yellow-border);
+      color: var(--yellow-badge);
+    }
+    .gap-alert.gap-safe {
+      background: var(--risk-low-bg);
+      border: 1px solid var(--risk-low-border);
+      color: #065f46;
+    }
+
+    /* Interactive Simulator Panel */
+    .sim-panel {
+      background: var(--yellow-light);
+      border: 1px solid var(--yellow-border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .sim-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .sim-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--yellow-badge);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sim-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .delay-stress-bar {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .delay-btn {
+      flex: 1;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      background: #ffffff;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .delay-btn.active {
+      background: var(--yellow-primary);
+      color: #ffffff;
+      border-color: var(--yellow-hover);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 640px) {
+      .kpi-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .kpi-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+    .kpi-card.highlight {
+      background: var(--yellow-light);
+      border-color: var(--yellow-border);
+    }
+    .kpi-card.highlight-po {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+    }
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .kpi-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+      font-family: var(--font-mono);
+      margin-top: 2px;
+    }
+    .kpi-card.highlight .kpi-val {
+      color: var(--yellow-primary);
+      font-size: 20px;
+    }
+    .kpi-card.highlight-po .kpi-val {
+      color: #065f46;
+      font-size: 20px;
+    }
+
+    /* Risk Badges */
+    .risk-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+    }
+    .badge-HIGH { background: var(--risk-high); color: #ffffff; }
+    .badge-MEDIUM { background: var(--yellow-primary); color: #ffffff; }
+    .badge-LOW { background: var(--risk-low); color: #ffffff; }
+
+    /* ---------------- SECTION C: Analytics & Charts ---------------- */
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    @media (min-width: 900px) {
+      .analytics-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .chart-box {
+      height: 250px;
+      position: relative;
+    }
+
+    /* ---------------- SECTION D: History & Action Triage ---------------- */
+    .triage-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .triage-tab {
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .triage-tab:hover {
+      background: var(--yellow-light);
+      color: var(--yellow-primary);
+    }
+    .triage-tab.active {
+      background: var(--yellow-primary);
+      border-color: var(--yellow-hover);
+      color: #ffffff;
+    }
+    .triage-tab.tab-high.active { background: var(--risk-high); border-color: #b91c1c; color: #ffffff; }
+    .triage-tab.tab-med.active { background: var(--yellow-primary); border-color: var(--yellow-hover); color: #ffffff; }
+    .triage-tab.tab-low.active { background: var(--risk-low); border-color: #047857; color: #ffffff; }
+
+    .table-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .filter-input {
+      padding: 7px 10px;
+      font-family: var(--font);
+      font-size: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      color: var(--text);
+      outline: none;
+    }
+    .filter-input:focus { border-color: var(--border-focus); }
+
+    .table-wrapper {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+    th {
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+    tr:hover td { background: var(--yellow-light); }
+    .td-num {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      text-align: right;
+    }
+    th.th-num { text-align: right; }
+    
+    .td-prod-btn {
+      font-weight: 600;
+      color: var(--text);
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font);
+      font-size: 13px;
+      padding: 0;
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      transition: all 0.15s;
+    }
+    .td-prod-btn:hover {
+      color: var(--yellow-primary);
+      text-decoration-color: var(--yellow-primary);
+    }
+
+    .row-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .action-btn {
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-muted);
+      transition: all 0.12s;
+    }
+    .action-btn:hover { background: var(--yellow-light); color: var(--yellow-primary); }
+    .action-btn.del-btn:hover {
+      background: var(--risk-high-bg);
+      color: var(--risk-high);
+      border-color: var(--risk-high-border);
+    }
+
+    .table-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+    }
+    .page-info {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ---------------- Modals ---------------- */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.5);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: #ffffff;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+      max-width: 620px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+    }
+    .modal-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card-bg-elevated);
+    }
+    .modal-body { padding: 22px; }
+    .modal-footer {
+      padding: 14px 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      background: var(--card-bg-elevated);
+    }
+    .close-icon-btn {
+      background: none;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+      color: var(--text-muted);
+      line-height: 1;
+    }
+    .close-icon-btn:hover { color: var(--text); }
+
+    .modal-section-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--yellow-primary);
+      margin-bottom: 8px;
+    }
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .modal-kv {
+      background: var(--card-bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+    }
+    .modal-kv-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .modal-kv-val {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      font-family: var(--font-mono);
+      margin-top: 2px;
+    }
+
+    /* ---------------- Toast Notifications ---------------- */
+    #toast-box {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 250;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .toast-msg {
+      background: #1c1917;
+      color: #ffffff;
+      padding: 11px 16px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 280px;
+      border-left: 4px solid var(--yellow-primary);
+    }
+    .toast-msg.error { border-left-color: var(--risk-high); }
+    .toast-msg.success { border-left-color: #10b981; }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- ================= TOP COMMAND BAR ================= -->
+  <header>
+    <div class="container header-inner">
+      <a href="#model-section" class="brand-wrap">
+        <div class="brand-icon">
+          <!-- Pulse / Trend Icon -->
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title">Grocery Demand Pulse</span>
+          <span class="brand-subtitle">AI Demand Forecasting &amp; Inventory Intelligence (INR ₹)</span>
+        </div>
+      </a>
+
+      <!-- Navigation Anchors -->
+      <nav class="nav-links">
+        <a href="#model-section" class="nav-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          Model &amp; Regression
+        </a>
+        <a href="#overview-section" class="nav-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Overview
+        </a>
+        <a href="#prediction-section" class="nav-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          Demand Predictor
+        </a>
+        <a href="#analytics-section" class="nav-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          Visual Analytics
+        </a>
+        <a href="#history-section" class="nav-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          PO &amp; History (₹)
+        </a>
+        <a href="/docs" target="_blank" class="nav-item" title="Open Swagger API Documentation">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          API Docs
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="/health" target="_blank" class="status-badge" id="apiStatusBadge" title="Click to view live health status">
+          <span class="status-dot"></span>
+          <span id="apiStatusText">Live Engine (INR ₹)</span>
+        </a>
+        <button class="btn btn-outline btn-sm" id="btnRefreshAll" title="Refresh metrics and database history">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.3"/>
+          </svg>
+          Sync
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTAINER ================= -->
+  <main class="container">
+    <div class="page-layout">
+
+      <!-- FIRST SECTION: ML Model Selection, Error Score, Accuracy, Precision & Final Linear Regression Map -->
+      <section id="model-section" class="model-intel-stack" aria-label="Model Intelligence and Final Linear Regression Map">
+
+        <!-- 1. Models Used, Error Scores, Accuracy & Precision -->
+        <div class="card">
+          <div class="card-head" style="flex-wrap:wrap; gap:10px;">
+            <div class="card-title-wrap">
+              <h2>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                Model Intelligence, Error Score, Accuracy &amp; Precision
+              </h2>
+              <p>Trained evaluation metrics on holdout trading days across 866 grocery stock codes</p>
+            </div>
+            <span class="stock-code-badge" id="modelDatasetInfo">304 Modelled + 562 Baseline Fallback</span>
+          </div>
+
+          <div class="model-badge-row">
+            <div class="model-pill primary">
+              <span>Demand Regression Model:</span>
+              <strong id="modelPrimaryReg">Decision Tree (depth 3)</strong>
+            </div>
+            <div class="model-pill">
+              <span>Sale Probability Classifier:</span>
+              <strong id="modelClassifierName">Logistic Regression (StandardScaler)</strong>
+            </div>
+            <div class="model-pill">
+              <span>Low-History Fallback:</span>
+              <strong id="modelFallbackName">Average daily sales</strong>
+            </div>
+          </div>
+
+          <div class="model-metrics-grid">
+            <div class="model-metric-card">
+              <div class="model-metric-label">Error Score (MAE)</div>
+              <div class="model-metric-val" id="metricMaeVal">--</div>
+              <div class="model-metric-sub" id="metricMaeSub">Mean Absolute Error (units)</div>
+            </div>
+            <div class="model-metric-card">
+              <div class="model-metric-label">Error Score (RMSE)</div>
+              <div class="model-metric-val" id="metricRmseVal">--</div>
+              <div class="model-metric-sub" id="metricRmseSub">Root Mean Squared Error</div>
+            </div>
+            <div class="model-metric-card">
+              <div class="model-metric-label">Model Accuracy</div>
+              <div class="model-metric-val" id="metricAccVal" style="color:var(--risk-low);">--</div>
+              <div class="model-metric-sub" id="metricAccSub">Sale classification accuracy</div>
+            </div>
+            <div class="model-metric-card">
+              <div class="model-metric-label">Model Precision</div>
+              <div class="model-metric-val" id="metricPrecVal" style="color:var(--yellow-primary);">--</div>
+              <div class="model-metric-sub" id="metricPrecSub">Positive sale precision</div>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table class="model-compare-table">
+              <thead>
+                <tr>
+                  <th>Regression Model Evaluated</th>
+                  <th>MAE Error Score</th>
+                  <th>RMSE Error Score</th>
+                  <th>Role in Engine</th>
+                </tr>
+              </thead>
+              <tbody id="modelComparisonBody">
+                <tr><td colspan="4" style="color:var(--text-muted); text-align:center;">Loading model comparison metrics...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 2. Final Linear Regression Map (Below Model Metrics) -->
+        <div class="card" id="regression-map-section">
+          <div class="card-head" style="flex-wrap:wrap; gap:10px;">
+            <div class="card-title-wrap">
+              <h2>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><circle cx="9" cy="14" r="1.5"/><circle cx="13" cy="10" r="1.5"/><circle cx="18" cy="6" r="1.5"/><line x1="6" y1="16" x2="20" y2="5"/></svg>
+                Final Linear Regression Map (Actual vs. Predicted Demand)
+              </h2>
+              <p>Ordinary Least Squares fit across modelled stock codes. Click any point to load that item into the predictor.</p>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <select id="regMapScopeSelect" class="filter-input" onchange="renderLinearRegressionMap()">
+                <option value="100" selected>Top 100 Active Stock Codes</option>
+                <option value="all">All 304 Modelled Stock Codes</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="reg-equation-bar">
+            <div>
+              <span style="font-weight:700; color:var(--text);">Final OLS Equation:</span>
+              <span class="reg-equation-code" id="regEquationText">Loading linear regression equation...</span>
+            </div>
+            <div style="display:flex; gap:14px; font-family:var(--font-mono); font-weight:700; color:var(--text);">
+              <span id="regCorrBadge">r = --</span>
+              <span id="regR2Badge">R² = --</span>
+            </div>
+          </div>
+
+          <div class="reg-map-box">
+            <canvas id="linearRegressionChart"></canvas>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- SECTION A: Overview KPI Cards -->
+      <section id="overview-section" class="overview-grid" aria-label="Overview KPI Cards">
+        
+        <!-- 1. Predictions Generated -->
+        <div class="stat-card" onclick="filterHistoryByRisk('')" title="Click to view all predictions in database">
+          <div class="stat-header">
+            <span class="stat-title">Predictions</span>
+            <div class="stat-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+            </div>
+          </div>
+          <div class="stat-num" id="statTotalPredictions">0</div>
+          <div class="stat-footer">
+            <span>Generated total</span>
+            <span class="hint">Inspect &darr;</span>
+          </div>
+        </div>
+
+        <!-- 2. Catalog Products -->
+        <div class="stat-card" onclick="focusProductInput()" title="Click to search grocery Stock Code catalog">
+          <div class="stat-header">
+            <span class="stat-title">Catalog Stock Items</span>
+            <div class="stat-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            </div>
+          </div>
+          <div class="stat-num" id="statProductsAnalysed">866</div>
+          <div class="stat-footer">
+            <span>Tracked products</span>
+            <span class="hint">Search &darr;</span>
+          </div>
+        </div>
+
+        <!-- 3. High Stockout Risk (Immediate Orders) -->
+        <div class="stat-card risk-high-card" onclick="filterHistoryByRisk('HIGH')" title="Click to filter to High Risk products (Order Today)">
+          <div class="stat-header">
+            <span class="stat-title" style="color:var(--risk-high)">High Risk</span>
+            <div class="stat-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+          </div>
+          <div class="stat-num" id="statHighRisk">0</div>
+          <div class="stat-footer">
+            <span>Order Today</span>
+            <span class="hint">Filter &darr;</span>
+          </div>
+        </div>
+
+        <!-- 4. Medium Risk (Approaching ROP) -->
+        <div class="stat-card risk-med-card" onclick="filterHistoryByRisk('MEDIUM')" title="Click to filter to Medium Risk products (Review Soon)">
+          <div class="stat-header">
+            <span class="stat-title" style="color:var(--yellow-primary)">Medium Risk</span>
+            <div class="stat-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+          </div>
+          <div class="stat-num" id="statMedRisk">0</div>
+          <div class="stat-footer">
+            <span>Watchlist ROP</span>
+            <span class="hint">Filter &darr;</span>
+          </div>
+        </div>
+
+        <!-- 5. Low Risk (Sufficient Stock) -->
+        <div class="stat-card risk-low-card" onclick="filterHistoryByRisk('LOW')" title="Click to filter to Low Risk products">
+          <div class="stat-header">
+            <span class="stat-title" style="color:var(--risk-low)">Low Risk</span>
+            <div class="stat-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+          </div>
+          <div class="stat-num" id="statLowRisk">0</div>
+          <div class="stat-footer">
+            <span>Healthy cover</span>
+            <span class="hint">Filter &darr;</span>
+          </div>
+        </div>
+
+        <!-- 6. Saved MySQL Records -->
+        <div class="stat-card" onclick="filterHistoryByRisk('')" title="Click to view all saved records in MySQL">
+          <div class="stat-header">
+            <span class="stat-title">Saved Records</span>
+            <div class="stat-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
+            </div>
+          </div>
+          <div class="stat-num" id="statSavedRecords">0</div>
+          <div class="stat-footer">
+            <span>MySQL database</span>
+            <span class="hint">Inspect &darr;</span>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- SECTION B: Demand Prediction & Inventory Inputs -->
+      <section id="prediction-section" class="prediction-grid" aria-label="Prediction Configuration and Results">
+        
+        <!-- Input Form -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <h2>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                Demand Prediction Engine
+              </h2>
+              <p>Configure warehouse stock and run live forecast model</p>
+            </div>
+          </div>
+
+          <form id="predictionForm" onsubmit="return false;">
+            
+            <!-- Product Autocomplete -->
+            <div class="form-group">
+              <label class="form-label" for="productInput">
+                Product Name
+                <span class="hint">Search 866 items</span>
+              </label>
+              <div class="search-box">
+                <input type="text" id="productInput" class="form-control" placeholder="Type name or Stock Code (e.g. Atta, Cool Lip, Maggi)..." autocomplete="off" required>
+                <div class="search-results" id="searchResults"></div>
+              </div>
+              <div class="quick-list">
+                <span class="quick-chip" onclick="setQuickProduct('Cool Lip', 1297, 25)">Cool Lip</span>
+                <span class="quick-chip" onclick="setQuickProduct('Fresh Samosa', 1377, 80)">Fresh Samosa</span>
+                <span class="quick-chip" onclick="setQuickProduct('Fortune Mustard Oil 1ltr', 1369, 15)">Mustard Oil</span>
+                <span class="quick-chip" onclick="setQuickProduct('Maggi Noodles 280g', 1634, 18)">Maggi Noodles</span>
+                <span class="quick-chip" onclick="setQuickProduct('MDH degi mirch 100 gm', 1617, 50)">MDH Mirch</span>
+              </div>
+            </div>
+
+            <!-- Stock Code -->
+            <div class="form-group">
+              <label class="form-label" for="stockCodeInput">
+                Stock Code
+                <span class="hint">Auto-matched</span>
+              </label>
+              <input type="number" id="stockCodeInput" class="form-control" placeholder="Auto-populated Stock Code" style="font-family: var(--font-mono);" readonly>
+            </div>
+
+            <!-- Current Stock On-Hand -->
+            <div class="form-group">
+              <label class="form-label" for="onHandInput">
+                Current Stock (Units On-Hand)
+                <span class="hint">Whole units only</span>
+              </label>
+              <input type="number" id="onHandInput" class="form-control" placeholder="e.g. 35 (positive integer, blank for default)" step="1" min="0">
+            </div>
+
+            <!-- Supplier Lead Time -->
+            <div class="form-group">
+              <label class="form-label" for="leadTimeRange">
+                Supplier Lead Time (Days)
+                <span class="hint">Order placement to dock</span>
+              </label>
+              <div class="slider-row">
+                <input type="range" id="leadTimeRange" min="1" max="30" value="3" oninput="updateLeadTimeDisplay(this.value)">
+                <span class="slider-val" id="leadTimeDisplay">3 days</span>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-primary" id="btnGenerate" style="width:100%; padding:13px; font-size:14px; margin-top:8px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span id="btnGenerateLabel">GENERATE PREDICTION</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Result Display Card with Live Simulator -->
+        <div class="card" id="resultCard">
+          
+          <!-- Empty State -->
+          <div class="result-empty" id="resultEmpty">
+            <div class="result-empty-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
+            <h3 style="font-size:16px; font-weight:800; color:var(--text); margin-bottom:4px;">No Active Prediction</h3>
+            <p style="font-size:13px; color:var(--text-muted); max-width:340px;">
+              Select a grocery product, set on-hand stock &amp; supplier lead time, and click <strong>Generate Prediction</strong> to see live AI forecasts, runout dates, and PO calculations in INR (₹).
+            </p>
+          </div>
+
+          <!-- Active Result Content -->
+          <div class="result-content" id="resultContent">
+            
+            <!-- Banner Header -->
+            <div class="result-banner">
+              <div>
+                <h3 class="prod-title" id="resProductName">Product Name</h3>
+                <div style="display:flex; align-items:center; gap:6px; margin-top:4px;">
+                  <span class="stock-code-badge" id="resStockCode">Stock Code #0000</span>
+                  <span class="abc-pill" id="resAbcBadge">Class A Fast-Mover</span>
+                  <span style="font-size:11px; color:var(--yellow-badge); font-weight:600;" id="resMethodTag">Precomputed Stock Model</span>
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <span class="risk-badge badge-HIGH" id="resRiskBadge">HIGH</span>
+                <div style="font-size:11px; color:var(--text-muted); margin-top:4px;" id="resForecastDate">2026-11-20</div>
+              </div>
+            </div>
+
+            <!-- Depletion Timeline & Stockout Countdown -->
+            <div class="depletion-box">
+              <div class="depletion-header">
+                <div>
+                  <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--text-muted);">Current Inventory Runway</div>
+                  <div class="doc-pill" id="resDocVal">0 Days of Cover</div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--text-muted);">Depletion / Runout Date</div>
+                  <div class="runout-date" id="resRunoutDate">--</div>
+                </div>
+              </div>
+
+              <!-- Gap alert banner -->
+              <div class="gap-alert gap-danger" id="resGapAlert">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <span id="resGapText">Calculating replenishment window...</span>
+              </div>
+            </div>
+
+            <!-- "What-If" Stock & Supplier Delay Simulator -->
+            <div class="sim-panel">
+              <div class="sim-head">
+                <span class="sim-title">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                  Interactive What-If Stock Simulator
+                </span>
+                <span style="font-size:11px; color:var(--text-muted);">Live Scenario Testing</span>
+              </div>
+              
+              <div class="sim-controls">
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--text-muted); margin-bottom:4px;">
+                    <span>Adjust Simulated Stock</span>
+                    <span id="simStockDisplay" style="font-family:var(--font-mono); font-weight:700; color:var(--yellow-primary);">0 units</span>
+                  </div>
+                  <input type="range" id="simStockRange" min="0" max="150" step="1" value="25" oninput="runStockSimulation(this.value)">
+                </div>
+
+                <div>
+                  <div style="font-size:11px; color:var(--text-muted); margin-bottom:4px;">Supplier Delivery Stress Test:</div>
+                  <div class="delay-stress-bar">
+                    <button class="delay-btn active" id="delayBtn0" onclick="setSupplierDelay(0)">On-Time (0d)</button>
+                    <button class="delay-btn" id="delayBtn1" onclick="setSupplierDelay(1)">+1 Day Late</button>
+                    <button class="delay-btn" id="delayBtn2" onclick="setSupplierDelay(2)">+2 Days Late</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Key Metrics Grid with INR PO Value -->
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-label">Next-Day Demand</div>
+                <div class="kpi-val" id="resNextDay">0</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">7-Day Horizon</div>
+                <div class="kpi-val" id="res7Days">0</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Lead Demand</div>
+                <div class="kpi-val" id="resLeadDemand">0</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Reorder Point (ROP)</div>
+                <div class="kpi-val" id="resReorderPoint">0</div>
+              </div>
+              <div class="kpi-card highlight">
+                <div class="kpi-label" style="color:var(--yellow-primary); font-weight:700;">Suggested Order</div>
+                <div class="kpi-val" id="resSuggestedOrder">0</div>
+              </div>
+              <div class="kpi-card highlight-po">
+                <div class="kpi-label" style="color:#065f46; font-weight:700;">Estimated PO Value (₹)</div>
+                <div class="kpi-val" id="resEstimatedCost">₹0</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Safety Buffer</div>
+                <div class="kpi-val" id="resSafetyStock">0</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">Sale Likelihood</div>
+                <div class="kpi-val" id="resSaleProb">0%</div>
+              </div>
+            </div>
+
+            <!-- Actions Footer -->
+            <div style="display:flex; align-items:center; justify-content:space-between; padding-top:10px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
+              <span>Saved in MySQL Record <strong id="resRecordId" style="color:var(--text);">#1</strong></span>
+              <div style="display:flex; gap:8px;">
+                <button class="btn btn-outline btn-sm" onclick="openDetailsModalCurrent()">
+                  Full JSON &amp; Metrics
+                </button>
+                <a href="#history-section" class="btn btn-outline btn-sm">
+                  View in History &darr;
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </section>
+
+      <!-- SECTION C: Analytics Visualizations -->
+      <section id="analytics-section" class="analytics-grid" aria-label="Visual Analytics Charts">
+        
+        <!-- Demand Forecast Chart -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <h2>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                Demand Forecast Breakdown
+              </h2>
+              <p>Next-day vs lead-time vs 7-day demand horizon</p>
+            </div>
+          </div>
+          <div class="chart-box">
+            <canvas id="demandChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Inventory Buffer & Reorder Point Chart -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title-wrap">
+              <h2>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+                Inventory Buffer &amp; Reorder Level
+              </h2>
+              <p>Current stock compared to reorder point and order size</p>
+            </div>
+          </div>
+          <div class="chart-box">
+            <canvas id="inventoryChart"></canvas>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- SECTION D: Action Triage, PO Export & History -->
+      <section id="history-section" class="card" aria-label="Prediction History and Saved Records">
+        
+        <div class="card-head" style="flex-wrap:wrap; gap:12px;">
+          <div class="card-title-wrap">
+            <h2>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              Replenishment History &amp; Purchase Orders (INR ₹)
+              <span class="stock-code-badge" id="historyCountBadge">0 Records</span>
+            </h2>
+            <p>MySQL persistence. Click any product name to reload into predictor.</p>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:8px;">
+            <!-- 1-Click PO Export (INR) -->
+            <button class="btn btn-export btn-sm" onclick="exportPurchaseOrderCSV()" title="Export filtered replenishment items to CSV in INR">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Export Purchase Order (CSV ₹)
+            </button>
+            <button class="btn btn-danger btn-sm hidden" id="btnBulkDelete" onclick="confirmBulkDelete()">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              Delete (<span id="selectedCount">0</span>)
+            </button>
+            <button class="btn btn-outline btn-sm" onclick="loadHistory(1)">
+              Sync
+            </button>
+          </div>
+        </div>
+
+        <!-- 1-Click Morning Triage Bins -->
+        <div class="triage-tabs">
+          <div class="triage-tab active" id="tabAll" onclick="selectTriageTab('')">
+            📋 All Records
+          </div>
+          <div class="triage-tab tab-high" id="tabHigh" onclick="selectTriageTab('HIGH')">
+            🚨 Order Today (High Risk)
+          </div>
+          <div class="triage-tab tab-med" id="tabMed" onclick="selectTriageTab('MEDIUM')">
+            ⚠️ Watchlist (Medium Risk)
+          </div>
+          <div class="triage-tab tab-low" id="tabLow" onclick="selectTriageTab('LOW')">
+            ✅ Healthy Stock (Low Risk)
+          </div>
+        </div>
+
+        <!-- Filter & Search Toolbar -->
+        <div class="table-toolbar">
+          <div class="filter-group">
+            <input type="text" id="histSearchInput" class="filter-input" placeholder="Search by product or Stock Code..." style="width: 220px;" oninput="debounceHistorySearch()">
+            
+            <input type="date" id="histDateFrom" class="filter-input" title="From Date" onchange="loadHistory(1)">
+            <input type="date" id="histDateTo" class="filter-input" title="To Date" onchange="loadHistory(1)">
+
+            <select id="histSortSelect" class="filter-input" onchange="loadHistory(1)">
+              <option value="desc">Newest First</option>
+              <option value="asc">Oldest First</option>
+            </select>
+          </div>
+
+          <div style="font-size:12px; color:var(--text-muted);">
+            Rows:
+            <select id="histLimitSelect" class="filter-input" style="padding:4px 6px;" onchange="loadHistory(1)">
+              <option value="10" selected>10</option>
+              <option value="25">25</option>
+              <option value="50">50</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Data Table with INR PO Value -->
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 32px;"><input type="checkbox" id="selectAllCheckbox" onchange="toggleSelectAll(this)"></th>
+                <th>ID</th>
+                <th>Date &amp; Time</th>
+                <th>Product (Click to load)</th>
+                <th>Stock Code</th>
+                <th class="th-num">Stock</th>
+                <th class="th-num">Next-Day</th>
+                <th class="th-num">7-Day</th>
+                <th>Risk</th>
+                <th class="th-num">Days Cover</th>
+                <th class="th-num">Suggested Order</th>
+                <th class="th-num">Est. PO Value (₹)</th>
+                <th style="text-align: center;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="historyTableBody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination Controls -->
+        <div class="table-footer">
+          <div class="page-info" id="paginationInfo">Showing 0 of 0 records</div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <button class="btn btn-outline btn-sm" id="btnPrevPage" onclick="prevPage()" disabled>Previous</button>
+            <span style="font-size:12px; font-weight:600; padding:0 8px;" id="pageIndicator">Page 1 of 1</span>
+            <button class="btn btn-outline btn-sm" id="btnNextPage" onclick="nextPage()" disabled>Next</button>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ================= MODAL: VIEW DETAILS ================= -->
+  <div class="modal-overlay" id="detailsModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <div style="font-size:16px; font-weight:800; color:var(--text);" id="modalProductTitle">Prediction Details</div>
+          <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">
+            Record <span id="modalRecordId" style="font-family:var(--font-mono); font-weight:700; color:var(--yellow-primary);">#0</span>
+            &bull; Timestamp <span id="modalCreatedAt">--</span>
+          </div>
+        </div>
+        <button class="close-icon-btn" onclick="closeDetailsModal()">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <div>
+            <span style="font-size:11px; font-weight:600; color:var(--text-muted);">INFERENCE METHOD</span>
+            <div style="font-size:13px; font-weight:700; color:var(--text);" id="modalMethod">Precomputed Stock Model</div>
+          </div>
+          <div>
+            <span class="risk-badge" id="modalRiskBadge">RISK</span>
+          </div>
+        </div>
+
+        <div class="modal-section-title">1. Warehouse &amp; Inventory Inputs</div>
+        <div class="modal-grid">
+          <div class="modal-kv">
+            <div class="modal-kv-label">Product Name</div>
+            <div class="modal-kv-val" id="modalProduct" style="font-family:var(--font); font-size:13px;">--</div>
+          </div>
+          <div class="modal-kv">
+            <div class="modal-kv-label">Stock Code</div>
+            <div class="modal-kv-val" id="modalStockCode">--</div>
+          </div>
+          <div class="modal-kv">
+            <div class="modal-kv-label">Current Stock On-Hand</div>
+            <div class="modal-kv-val" id="modalCurrentStock">--</div>
+          </div>
+          <div class="modal-kv">
+            <div class="modal-kv-label">Supplier Lead Time</div>
+            <div class="modal-kv-val" id="modalLeadDays">--</div>
+          </div>
+          <div class="modal-kv">
+            <div class="modal-kv-label">Forecast Reference Date</div>
+            <div class="modal-kv-val" id="modalForecastDate">--</div>
+          </div>
+        </div>
+
+        <div class="modal-section-title">2. Demand Forecasting &amp; Replenishment Metrics (INR ₹)</div>
+        <div class="modal-grid">
+          <div class="modal-kv">
+            <div class="modal-kv-label">Next-Day Forecast</div>
+            <div class="modal-kv-val" id="modalNextDay">--</div>
+          </div>
+          <div class="modal-kv">
+            <div class="modal-kv-label">7-Day Horizon Demand</div>
+            <div class="modal-kv-val" id="modal7Days">--</div>
+          </div>
+          <div class="modal-kv">
+            <div class="modal-kv-label">Sale Probability</div>
+            <div class="modal-kv-val" id="modalSaleProb">--</div>
+          </div>
+          <div class="modal-kv">
+            <div class="modal-kv-label">Lead-Time Demand</div>
+            <div class="modal-kv-val" id="modalLeadDemand">--</div>
+          </div>
+          <div class="modal-kv">
+            <div class="modal-kv-label">Safety Buffer Units</div>
+            <div class="modal-kv-val" id="modalSafetyStock">--</div>
+          </div>
+          <div class="modal-kv">
+            <div class="modal-kv-label">Reorder Point (ROP)</div>
+            <div class="modal-kv-val" id="modalReorderPoint">--</div>
+          </div>
+          <div class="modal-kv" style="background: var(--yellow-light); border-color: var(--yellow-border);">
+            <div class="modal-kv-label" style="color:var(--yellow-badge); font-weight:700;">Suggested Reorder Units</div>
+            <div class="modal-kv-val" style="font-size:20px; color:var(--yellow-primary);" id="modalSuggestedOrder">--</div>
+          </div>
+          <div class="modal-kv" style="background: #ecfdf5; border-color: #a7f3d0;">
+            <div class="modal-kv-label" style="color:#065f46; font-weight:700;">Est. Purchase Value (INR ₹)</div>
+            <div class="modal-kv-val" style="font-size:20px; color:#059669;" id="modalEstimatedCost">₹0</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-outline btn-sm" onclick="closeDetailsModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: DELETE CONFIRMATION ================= -->
+  <div class="modal-overlay" id="deleteModal">
+    <div class="modal-box" style="max-width: 420px;">
+      <div class="modal-header">
+        <div style="font-size:15px; font-weight:800; color:var(--risk-high);">Confirm Record Deletion</div>
+        <button class="close-icon-btn" onclick="closeDeleteModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:13px; color:var(--text);" id="deleteModalMessage">
+          Are you sure you want to permanently delete this prediction record from the MySQL database?
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline btn-sm" onclick="closeDeleteModal()">Cancel</button>
+        <button class="btn btn-danger btn-sm" id="btnConfirmDelete" onclick="executeDelete()">
+          Permanently Delete
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Box -->
+  <div id="toast-box"></div>
+
+  <!-- ================= APPLICATION LOGIC (INR) ================= -->
+  <script>
+    let currentPage = 1;
+    let totalPages = 1;
+    let currentTriageRisk = '';
+    let searchDebounceTimer = null;
+    let currentPredictionRecord = null;
+    let simulatedSupplierDelay = 0; // 0, 1, 2 days
+    let itemToDelete = null;
+    let demandChartInstance = null;
+    let inventoryChartInstance = null;
+    let linearRegChartInstance = null;
+    let cachedModelIntel = null;
+    let cachedHistoryItems = [];
+
+    // --- Estimated Wholesale Unit Cost in INR based on Grocery Category ---
+    function getEstimatedUnitCostINR(productName) {
+      const p = (productName || "").toLowerCase();
+      if (p.includes("ghee") || p.includes("20 kg") || p.includes("20kg") || p.includes("5kg") || p.includes("5 kg") || p.includes("sella") || p.includes("basmati")) return 280;
+      if (p.includes("oil") || p.includes("atta") || p.includes("rice") || p.includes("almond") || p.includes("kaju") || p.includes("pista") || p.includes("paneer")) return 145;
+      if (p.includes("dal") || p.includes("dall") || p.includes("beans") || p.includes("chana") || p.includes("tea") || p.includes("flour")) return 90;
+      if (p.includes("masala") || p.includes("mirch") || p.includes("haldi") || p.includes("jeera") || p.includes("paste") || p.includes("sauce")) return 55;
+      if (p.includes("maggi") || p.includes("samosa") || p.includes("noodle") || p.includes("biscuit") || p.includes("pouch") || p.includes("soap") || p.includes("rusk")) return 28;
+      return 65; // standard grocery average unit cost in INR
+    }
+
+    function formatINR(amount) {
+      return new Intl.NumberFormat('en-IN', {
+        style: 'currency',
+        currency: 'INR',
+        maximumFractionDigits: 0
+      }).format(amount);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initCharts();
+      loadModelMetrics();
+      loadDashboardStats();
+      loadHistory(1);
+      setupSearchAutocomplete();
+
+      document.getElementById("btnRefreshAll").addEventListener("click", () => {
+        loadModelMetrics();
+        loadDashboardStats();
+        loadHistory(currentPage);
+        showToast("Synchronized live metrics & database records (INR ₹)", "success");
+      });
+
+      document.getElementById("predictionForm").addEventListener("submit", handleGeneratePrediction);
+    });
+
+    // --- Load Model Metrics & Render Final Linear Regression Map ---
+    async function loadModelMetrics() {
+      try {
+        const res = await fetch("/api/model-metrics");
+        if (!res.ok) throw new Error("Failed to load model metrics");
+        const data = await res.json();
+        cachedModelIntel = data;
+
+        document.getElementById("modelPrimaryReg").textContent = data.best_regressor || "Decision Tree (depth 3)";
+        document.getElementById("modelClassifierName").textContent = data.classifier_model || "Logistic Regression";
+        document.getElementById("modelFallbackName").textContent = data.fallback_model || "Average daily sales";
+
+        const regModels = data.regression_models || [];
+        const bestModel = regModels.find(m => m.is_best) || regModels[0];
+        const lrModel = regModels.find(m => m.model.toLowerCase().includes("linear"));
+
+        if (bestModel) {
+          document.getElementById("metricMaeVal").textContent = bestModel.mae.toFixed(2);
+          document.getElementById("metricMaeSub").textContent = lrModel
+            ? `Best: ${bestModel.mae.toFixed(2)} vs LR: ${lrModel.mae.toFixed(2)}`
+            : `Model: ${bestModel.model}`;
+          document.getElementById("metricRmseVal").textContent = bestModel.rmse.toFixed(2);
+          document.getElementById("metricRmseSub").textContent = lrModel
+            ? `Best: ${bestModel.rmse.toFixed(2)} vs LR: ${lrModel.rmse.toFixed(2)}`
+            : `Root Mean Squared Error`;
+        }
+
+        const cls = data.classification || {};
+        document.getElementById("metricAccVal").textContent = `${cls.accuracy_pct ?? 0}%`;
+        document.getElementById("metricAccSub").textContent = `Outperforms ${cls.baseline_accuracy_pct ?? 0}% zero-sale baseline`;
+        document.getElementById("metricPrecVal").textContent = `${cls.precision_pct ?? 0}%`;
+        document.getElementById("metricPrecSub").textContent = `Recall: ${cls.recall_pct ?? 0}% • F1 Score: ${cls.f1_pct ?? 0}%`;
+
+        const tbody = document.getElementById("modelComparisonBody");
+        tbody.innerHTML = regModels.map(m => {
+          let roleBadge = `<span class="stock-code-badge">Baseline</span>`;
+          if (m.is_best) {
+            roleBadge = `<span class="risk-badge badge-LOW" style="font-size:11px; padding:2px 8px;">Selected Best</span>`;
+          } else if (m.model.toLowerCase().includes("linear")) {
+            roleBadge = `<span class="risk-badge badge-MEDIUM" style="font-size:11px; padding:2px 8px;">Regression Map</span>`;
+          }
+          return `
+            <tr>
+              <td style="font-weight:${m.is_best ? '700' : '500'};">${escapeHtml(m.model)}</td>
+              <td style="font-family:var(--font-mono);">${m.mae.toFixed(3)}</td>
+              <td style="font-family:var(--font-mono);">${m.rmse.toFixed(3)}</td>
+              <td>${roleBadge}</td>
+            </tr>
+          `;
+        }).join('');
+
+        const lrMap = data.linear_regression_map || {};
+        document.getElementById("modelDatasetInfo").textContent =
+          `${lrMap.modeled_stock_codes || 304} Modelled + ${(lrMap.total_catalog_items || 866) - (lrMap.modeled_stock_codes || 304)} Fallback Items`;
+        document.getElementById("regEquationText").textContent = lrMap.equation || "--";
+        document.getElementById("regCorrBadge").textContent = `r = ${lrMap.correlation ?? '--'}`;
+        document.getElementById("regR2Badge").textContent = `R² = ${lrMap.r2_stock_level ?? '--'}`;
+
+        renderLinearRegressionMap();
+      } catch (err) {
+        console.error("Model metrics error:", err);
+      }
+    }
+
+    function renderLinearRegressionMap() {
+      if (!cachedModelIntel || !cachedModelIntel.linear_regression_map) return;
+      const lrMap = cachedModelIntel.linear_regression_map;
+      const scopeVal = document.getElementById("regMapScopeSelect")?.value || "100";
+      const allPts = lrMap.points || [];
+      const shownPts = scopeVal === "all" ? allPts : allPts.slice(0, 100);
+
+      const scatterData = shownPts.map(pt => ({
+        x: pt.actual_int,
+        y: pt.predicted_int,
+        product: pt.product,
+        stock_code: pt.stock_code
+      }));
+
+      const ctx = document.getElementById("linearRegressionChart").getContext("2d");
+      if (linearRegChartInstance) {
+        linearRegChartInstance.destroy();
+      }
+
+      linearRegChartInstance = new Chart(ctx, {
+        type: "scatter",
+        data: {
+          datasets: [
+            {
+              label: "Stock Code Observations",
+              data: scatterData,
+              backgroundColor: "rgba(217, 119, 6, 0.72)",
+              borderColor: "#b45309",
+              borderWidth: 1,
+              pointRadius: 5,
+              pointHoverRadius: 7
+            },
+            {
+              label: "Final Linear Regression Fit",
+              type: "line",
+              data: lrMap.trend_line || [],
+              borderColor: "#1c1917",
+              backgroundColor: "#1c1917",
+              borderWidth: 2.5,
+              pointRadius: 0,
+              fill: false,
+              tension: 0
+            },
+            {
+              label: "Ideal 1:1 Parity (y = x)",
+              type: "line",
+              data: lrMap.ideal_line || [],
+              borderColor: "#a8a29e",
+              borderDash: [6, 5],
+              borderWidth: 1.5,
+              pointRadius: 0,
+              fill: false,
+              tension: 0
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          onClick: (event, elements) => {
+            if (!elements || elements.length === 0) return;
+            const el = elements[0];
+            if (el.datasetIndex === 0) {
+              const clicked = scatterData[el.index];
+              if (clicked) {
+                setQuickProduct(clicked.product, clicked.stock_code);
+                showToast(`Selected ${clicked.product} (Stock Code #${clicked.stock_code}) from regression map`, "success");
+              }
+            }
+          },
+          plugins: {
+            legend: {
+              display: true,
+              position: "top",
+              labels: { color: "#57534e", boxWidth: 14, font: { size: 12, weight: "600" } }
+            },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  const raw = ctx.raw;
+                  if (ctx.datasetIndex === 0 && raw && raw.product) {
+                    return ` ${raw.product} (#${raw.stock_code}) — Actual: ${raw.x} units | LR Pred: ${raw.y} units`;
+                  }
+                  return ` ${ctx.dataset.label}: (${Math.round(ctx.parsed.x)}, ${Math.round(ctx.parsed.y)})`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              type: "linear",
+              beginAtZero: true,
+              title: { display: true, text: "Actual Avg Daily Demand (Units)", color: "#57534e", font: { weight: "700" } },
+              grid: { color: "#e6dfd3" },
+              ticks: { color: "#57534e", precision: 0 }
+            },
+            y: {
+              beginAtZero: true,
+              title: { display: true, text: "Linear Regression Predicted Demand (Units)", color: "#57534e", font: { weight: "700" } },
+              grid: { color: "#e6dfd3" },
+              ticks: { color: "#57534e", precision: 0 }
+            }
+          }
+        }
+      });
+    }
+
+    // --- Toast Notifications ---
+    function showToast(message, type = "success") {
+      const box = document.getElementById("toast-box");
+      const el = document.createElement("div");
+      el.className = `toast-msg ${type}`;
+      el.textContent = message;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = "0";
+        el.style.transition = "opacity 0.25s ease";
+        setTimeout(() => el.remove(), 250);
+      }, 3500);
+    }
+
+    // --- Lead Time Sync ---
+    function updateLeadTimeDisplay(val) {
+      document.getElementById("leadTimeDisplay").textContent = `${val} days`;
+    }
+
+    // --- Quick product helper ---
+    function focusProductInput() {
+      const input = document.getElementById("productInput");
+      input.focus();
+      input.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function setQuickProduct(desc, stockCode, defaultStock = 25) {
+      document.getElementById("productInput").value = desc;
+      document.getElementById("stockCodeInput").value = stockCode;
+      document.getElementById("onHandInput").value = defaultStock;
+      document.getElementById("searchResults").style.display = "none";
+      focusProductInput();
+    }
+
+    // --- Autocomplete ---
+    function setupSearchAutocomplete() {
+      const input = document.getElementById("productInput");
+      const dropdown = document.getElementById("searchResults");
+      let timer = null;
+
+      input.addEventListener("input", () => {
+        clearTimeout(timer);
+        const query = input.value.trim();
+        if (query.length < 1) {
+          dropdown.style.display = "none";
+          return;
+        }
+
+        timer = setTimeout(async () => {
+          try {
+            const res = await fetch(`/search?q=${encodeURIComponent(query)}&limit=8`);
+            if (!res.ok) return;
+            const items = await res.json();
+            if (items.length === 0) {
+              dropdown.innerHTML = `<div class="search-item" style="color:var(--text-muted); cursor:default;">No products matching "${escapeHtml(query)}"</div>`;
+            } else {
+              dropdown.innerHTML = items.map(it => `
+                <div class="search-item" onclick="setQuickProduct('${escapeJs(it.product)}', ${it.stock_code})">
+                  <span>${escapeHtml(it.product)}</span>
+                  <span class="stock-code-badge">Stock Code #${it.stock_code}</span>
+                </div>
+              `).join('');
+            }
+            dropdown.style.display = "block";
+          } catch (e) {
+            console.error("Autocomplete search error:", e);
+          }
+        }, 160);
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!input.contains(e.target) && !dropdown.contains(e.target)) {
+          dropdown.style.display = "none";
+        }
+      });
+    }
+
+    // --- Load Stats from API ---
+    async function loadDashboardStats() {
+      try {
+        const res = await fetch("/api/dashboard-stats");
+        if (!res.ok) throw new Error("Stats request failed");
+        const data = await res.json();
+
+        document.getElementById("statTotalPredictions").textContent = Number(data.total_predictions || 0).toLocaleString();
+        document.getElementById("statProductsAnalysed").textContent = Number(data.total_products_analysed || 866).toLocaleString();
+        document.getElementById("statHighRisk").textContent = Number(data.high_stockout_risk || 0).toLocaleString();
+        document.getElementById("statMedRisk").textContent = Number(data.medium_stockout_risk || 0).toLocaleString();
+        document.getElementById("statLowRisk").textContent = Number(data.low_stockout_risk || 0).toLocaleString();
+        document.getElementById("statSavedRecords").textContent = Number(data.total_saved_records || 0).toLocaleString();
+
+        document.getElementById("apiStatusBadge").classList.remove("offline");
+        document.getElementById("apiStatusText").textContent = "Live Engine (INR ₹)";
+      } catch (err) {
+        document.getElementById("apiStatusBadge").classList.add("offline");
+        document.getElementById("apiStatusText").textContent = "Engine Offline";
+      }
+    }
+
+    // --- Overview KPI Filter Trigger ---
+    function filterHistoryByRisk(riskVal) {
+      selectTriageTab(riskVal);
+      const section = document.getElementById("history-section");
+      section.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    // --- Daily Action Triage Tabs ---
+    function selectTriageTab(riskVal) {
+      currentTriageRisk = riskVal;
+      document.querySelectorAll(".triage-tab").forEach(t => t.classList.remove("active"));
+      if (riskVal === 'HIGH') document.getElementById("tabHigh").classList.add("active");
+      else if (riskVal === 'MEDIUM') document.getElementById("tabMed").classList.add("active");
+      else if (riskVal === 'LOW') document.getElementById("tabLow").classList.add("active");
+      else document.getElementById("tabAll").classList.add("active");
+
+      loadHistory(1);
+    }
+
+    // --- Generate Prediction (POST /api/predictions) ---
+    async function handleGeneratePrediction(e) {
+      e.preventDefault();
+      const product = document.getElementById("productInput").value.trim();
+      if (!product) {
+        showToast("Please enter or select a grocery product.", "error");
+        return;
+      }
+
+      const onHandVal = document.getElementById("onHandInput").value.trim();
+      const onHand = onHandVal !== "" ? Math.max(0, Math.round(parseFloat(onHandVal))) : null;
+      const leadTime = parseInt(document.getElementById("leadTimeRange").value, 10) || 3;
+
+      const btn = document.getElementById("btnGenerate");
+      const btnLabel = document.getElementById("btnGenerateLabel");
+      btn.disabled = true;
+      btnLabel.textContent = "INFERRING DEMAND...";
+
+      try {
+        const payload = {
+          product: product,
+          on_hand: onHand,
+          lead_time_days: leadTime
+        };
+
+        const res = await fetch("/api/predictions", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.detail || `Prediction error (${res.status})`);
+        }
+
+        const data = await res.json();
+        const rec = data.record;
+        currentPredictionRecord = rec;
+        simulatedSupplierDelay = 0;
+        updateDelayButtonsUI();
+
+        // Setup What-If simulator range max based on stock
+        const intStock = Math.max(0, Math.round(Number(rec.current_stock)));
+        const slider = document.getElementById("simStockRange");
+        slider.max = Math.max(100, Math.ceil(intStock * 2.5));
+        slider.value = intStock;
+        document.getElementById("simStockDisplay").textContent = `${intStock} units`;
+
+        displayPredictionResult(rec);
+        updateCharts(rec);
+        loadDashboardStats();
+        loadHistory(1);
+
+        showToast(`Saved prediction #${rec.id} to MySQL database`, "success");
+      } catch (err) {
+        console.error("Prediction error:", err);
+        showToast(err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btnLabel.textContent = "GENERATE PREDICTION";
+      }
+    }
+
+    // --- Display Result View with Days of Cover & INR PO Calculation ---
+    function displayPredictionResult(rec) {
+      document.getElementById("resultEmpty").style.display = "none";
+      const content = document.getElementById("resultContent");
+      content.style.display = "block";
+
+      document.getElementById("resProductName").textContent = rec.product_name;
+      document.getElementById("resStockCode").textContent = `Stock Code #${rec.stock_code}`;
+      document.getElementById("resMethodTag").textContent = (rec.forecast_method || "Precomputed Stock Model").replace(/SKU/g, "Stock");
+      document.getElementById("resForecastDate").textContent = rec.forecast_date;
+
+      // Positive Integer Rounding (ignore decimal points)
+      const dailyDemand = Math.max(1, Math.round(Number(rec.forecast_next_day) || 1));
+      const horizon7 = Math.max(1, Math.round(Number(rec.forecast_7_days) || 1));
+      const leadDemandInt = Math.max(1, Math.round(Number(rec.lead_time_demand) || 1));
+      const safetyStockInt = Math.max(1, Math.round(Number(rec.safety_stock) || 1));
+      const ropInt = Math.max(1, Math.round(Number(rec.reorder_point) || 1));
+      const suggestedOrderInt = Math.max(0, Math.round(Number(rec.suggested_order) || 0));
+      const saleProbPct = Math.max(1, Math.round(Number(rec.sale_probability) * 100));
+
+      // ABC Classification determination
+      const abcBadge = document.getElementById("resAbcBadge");
+      if (dailyDemand >= 3) {
+        abcBadge.textContent = "Class A (Fast-Mover)";
+      } else if (dailyDemand >= 2) {
+        abcBadge.textContent = "Class B (Moderate Velocity)";
+      } else {
+        abcBadge.textContent = "Class C (Slow Mover)";
+      }
+
+      // Calculations: Days of Cover & Depletion Date (Positive Integers)
+      const currentStock = Math.max(0, Math.round(Number(rec.current_stock)));
+      const doc = currentStock <= 0 ? 0 : Math.max(1, Math.round(currentStock / dailyDemand));
+      document.getElementById("resDocVal").textContent = `${doc} Days of Cover`;
+
+      // Runout Date
+      const runoutDate = new Date();
+      runoutDate.setDate(runoutDate.getDate() + doc);
+      const dateStr = runoutDate.toLocaleDateString('en-IN', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+      document.getElementById("resRunoutDate").textContent = `Est. Runout: ${dateStr}`;
+
+      // Lead time gap analysis
+      const effectiveLead = Math.max(1, Math.round(Number(rec.lead_time_days) + simulatedSupplierDelay));
+      const gapAlert = document.getElementById("resGapAlert");
+      const gapText = document.getElementById("resGapText");
+
+      if (doc < effectiveLead) {
+        const gapDays = Math.max(1, effectiveLead - doc);
+        gapAlert.className = "gap-alert gap-danger";
+        gapText.innerHTML = `<strong>🚨 CRITICAL REORDER GAP:</strong> Stock depletes in <strong>${doc} days</strong>, but supplier delivery takes <strong>${effectiveLead} days</strong>! Expect a <strong>${gapDays}-day stockout</strong> without emergency order.`;
+      } else if (currentStock < ropInt) {
+        gapAlert.className = "gap-alert gap-warning";
+        gapText.innerHTML = `<strong>⚠️ BELOW REORDER THRESHOLD:</strong> Stock covers <strong>${doc} days</strong>, but inventory has pierced the Reorder Point (${ropInt}). Order replenishment soon.`;
+      } else {
+        gapAlert.className = "gap-alert gap-safe";
+        gapText.innerHTML = `<strong>✅ HEALTHY COVER:</strong> Stock covers <strong>${doc} days</strong> (buffer exceeds supplier lead time of ${effectiveLead} days).`;
+      }
+
+      // Numerical KPIs (Whole Positive Integers Only)
+      document.getElementById("resNextDay").textContent = dailyDemand;
+      document.getElementById("res7Days").textContent = horizon7;
+      document.getElementById("resLeadDemand").textContent = leadDemandInt;
+      document.getElementById("resReorderPoint").textContent = ropInt;
+      document.getElementById("resSuggestedOrder").textContent = suggestedOrderInt;
+      document.getElementById("resSafetyStock").textContent = safetyStockInt;
+      document.getElementById("resSaleProb").textContent = `${saleProbPct}%`;
+      document.getElementById("resRecordId").textContent = `#${rec.id}`;
+
+      // Estimated PO Value in INR (₹)
+      const unitCostINR = getEstimatedUnitCostINR(rec.product_name);
+      const estCostINR = suggestedOrderInt * unitCostINR;
+      document.getElementById("resEstimatedCost").textContent = formatINR(estCostINR);
+
+      // Badge Update
+      const badge = document.getElementById("resRiskBadge");
+      badge.className = `risk-badge badge-${rec.stockout_risk}`;
+      badge.textContent = rec.stockout_risk;
+    }
+
+    // --- Interactive "What-If" Simulation Slider & Stress Test ---
+    function runStockSimulation(simStockVal) {
+      if (!currentPredictionRecord) return;
+      const simStock = Math.max(0, Math.round(parseFloat(simStockVal) || 0));
+      document.getElementById("simStockDisplay").textContent = `${simStock} units`;
+
+      const rec = currentPredictionRecord;
+      const effectiveLead = Math.max(1, Math.round(Number(rec.lead_time_days) + simulatedSupplierDelay));
+      const forecastNext = Math.max(1, Math.round(Number(rec.forecast_next_day)));
+      const horizon7 = Math.max(1, Math.round(Number(rec.forecast_7_days)));
+      const leadDemand = Math.max(1, Math.round(forecastNext * effectiveLead));
+      const baseLead = Math.max(1, Number(rec.lead_time_days));
+      const safetyStock = Math.max(1, Math.round(Number(rec.safety_stock) * Math.sqrt(effectiveLead / baseLead)));
+      const rop = leadDemand + safetyStock;
+
+      let simRisk = "LOW";
+      if (simStock < leadDemand) simRisk = "HIGH";
+      else if (simStock < rop) simRisk = "MEDIUM";
+
+      const suggested = Math.max(0, Math.ceil(horizon7 + safetyStock - simStock));
+
+      const simulatedRec = {
+        ...rec,
+        current_stock: simStock,
+        lead_time_days: effectiveLead,
+        forecast_next_day: forecastNext,
+        forecast_7_days: horizon7,
+        lead_time_demand: leadDemand,
+        safety_stock: safetyStock,
+        reorder_point: rop,
+        stockout_risk: simRisk,
+        suggested_order: suggested
+      };
+
+      displayPredictionResult(simulatedRec);
+      updateCharts(simulatedRec);
+    }
+
+    function setSupplierDelay(delayDays) {
+      simulatedSupplierDelay = delayDays;
+      updateDelayButtonsUI();
+      const currentSliderVal = document.getElementById("simStockRange").value;
+      runStockSimulation(currentSliderVal);
+    }
+
+    function updateDelayButtonsUI() {
+      [0, 1, 2].forEach(d => {
+        const btn = document.getElementById(`delayBtn${d}`);
+        if (btn) {
+          if (d === simulatedSupplierDelay) btn.classList.add("active");
+          else btn.classList.remove("active");
+        }
+      });
+    }
+
+    // --- Chart.js Visualizations (Warm Amber & Charcoal Tones) ---
+    function initCharts() {
+      const textColor = '#57534e';
+      const gridColor = '#e6dfd3';
+
+      // 1. Demand Chart
+      const ctxDemand = document.getElementById("demandChart").getContext("2d");
+      demandChartInstance = new Chart(ctxDemand, {
+        type: "bar",
+        data: {
+          labels: ["Next-Day Demand", "Lead Demand", "7-Day Horizon"],
+          datasets: [{
+            label: "Units",
+            data: [0, 0, 0],
+            backgroundColor: ["#d97706", "#f59e0b", "#78716c"],
+            borderRadius: 6,
+            barThickness: 36
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: (ctx) => ` ${ctx.parsed.y} units` } }
+          },
+          scales: {
+            y: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: textColor, precision: 0 } },
+            x: { grid: { display: false }, ticks: { color: textColor } }
+          }
+        }
+      });
+
+      // 2. Inventory vs ROP Chart
+      const ctxInv = document.getElementById("inventoryChart").getContext("2d");
+      inventoryChartInstance = new Chart(ctxInv, {
+        type: "bar",
+        data: {
+          labels: ["Current Stock", "Safety Buffer", "Reorder Point", "Suggested Order"],
+          datasets: [{
+            label: "Units",
+            data: [0, 0, 0, 0],
+            backgroundColor: ["#78716c", "#f59e0b", "#dc2626", "#059669"],
+            borderRadius: 6,
+            barThickness: 32
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: (ctx) => ` ${ctx.parsed.y} units` } }
+          },
+          scales: {
+            y: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: textColor, precision: 0 } },
+            x: { grid: { display: false }, ticks: { color: textColor } }
+          }
+        }
+      });
+    }
+
+    function updateCharts(rec) {
+      if (demandChartInstance) {
+        demandChartInstance.data.datasets[0].data = [
+          Math.max(1, Math.round(Number(rec.forecast_next_day))),
+          Math.max(1, Math.round(Number(rec.lead_time_demand))),
+          Math.max(1, Math.round(Number(rec.forecast_7_days)))
+        ];
+        demandChartInstance.update();
+      }
+
+      if (inventoryChartInstance) {
+        inventoryChartInstance.data.datasets[0].data = [
+          Math.max(0, Math.round(Number(rec.current_stock))),
+          Math.max(1, Math.round(Number(rec.safety_stock))),
+          Math.max(1, Math.round(Number(rec.reorder_point))),
+          Math.max(0, Math.round(Number(rec.suggested_order)))
+        ];
+        inventoryChartInstance.update();
+      }
+    }
+
+    // --- History Loading with Days of Cover & INR PO Value ---
+    function debounceHistorySearch() {
+      clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(() => loadHistory(1), 200);
+    }
+
+    async function loadHistory(page = 1) {
+      currentPage = page;
+      const search = document.getElementById("histSearchInput").value.trim();
+      const dateFrom = document.getElementById("histDateFrom").value;
+      const dateTo = document.getElementById("histDateTo").value;
+      const sort = document.getElementById("histSortSelect").value;
+      const limit = parseInt(document.getElementById("histLimitSelect").value, 10) || 10;
+
+      const params = new URLSearchParams({
+        page: currentPage,
+        limit: limit,
+        sort: sort
+      });
+      if (search) params.set("search", search);
+      if (currentTriageRisk) params.set("risk", currentTriageRisk);
+      if (dateFrom) params.set("date_from", dateFrom);
+      if (dateTo) params.set("date_to", dateTo);
+
+      try {
+        const res = await fetch(`/api/history?${params.toString()}`);
+        if (!res.ok) throw new Error("History fetch error");
+        const data = await res.json();
+
+        cachedHistoryItems = data.items || [];
+        renderHistoryTable(cachedHistoryItems);
+        renderPagination(data.page, data.pages, data.total, data.limit);
+        document.getElementById("historyCountBadge").textContent = `${data.total} Records`;
+
+        document.getElementById("selectAllCheckbox").checked = false;
+        updateBulkDeleteButton();
+      } catch (err) {
+        console.error("History fetch error:", err);
+        showToast("Error retrieving history records", "error");
+      }
+    }
+
+    function renderHistoryTable(items) {
+      const tbody = document.getElementById("historyTableBody");
+      if (!items || items.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="13" style="text-align:center; padding:36px; color:var(--text-muted);">
+              No prediction records match your query or filter.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = items.map(it => {
+        const dateObj = new Date(it.created_at);
+        const formattedDate = !isNaN(dateObj)
+          ? `${dateObj.toLocaleDateString('en-IN')} ${dateObj.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`
+          : it.created_at;
+
+        const stockInt = Math.max(0, Math.round(Number(it.current_stock)));
+        const nextDayInt = Math.max(1, Math.round(Number(it.forecast_next_day)));
+        const horizon7Int = Math.max(1, Math.round(Number(it.forecast_7_days)));
+        const suggestedInt = Math.max(0, Math.round(Number(it.suggested_order)));
+        const doc = stockInt <= 0 ? 0 : Math.max(1, Math.round(stockInt / nextDayInt));
+
+        const unitCostINR = getEstimatedUnitCostINR(it.product_name);
+        const estCostINR = suggestedInt * unitCostINR;
+
+        return `
+          <tr id="row-${it.id}">
+            <td><input type="checkbox" class="record-chk" value="${it.id}" onchange="updateBulkDeleteButton()"></td>
+            <td style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted);">#${it.id}</td>
+            <td style="font-size:12px; color:var(--text-muted);">${formattedDate}</td>
+            <td>
+              <button class="td-prod-btn" onclick="loadRecordToPredictor('${escapeJs(it.product_name)}', ${it.stock_code}, ${stockInt}, ${it.lead_time_days})" title="Click to load into prediction engine">
+                ${escapeHtml(it.product_name)}
+              </button>
+            </td>
+            <td style="font-family:var(--font-mono); font-size:12px;">${it.stock_code}</td>
+            <td class="td-num">${stockInt}</td>
+            <td class="td-num">${nextDayInt}</td>
+            <td class="td-num">${horizon7Int}</td>
+            <td><span class="risk-badge badge-${it.stockout_risk}" style="font-size:11px; padding:2px 7px;">${it.stockout_risk}</span></td>
+            <td class="td-num" style="font-family:var(--font-mono); color:${doc < it.lead_time_days ? 'var(--risk-high)' : 'var(--text)'};">${doc} d</td>
+            <td class="td-num" style="font-weight:700; color:${suggestedInt > 0 ? 'var(--yellow-primary)' : 'inherit'};">${suggestedInt}</td>
+            <td class="td-num" style="font-weight:700; color:#065f46;">${formatINR(estCostINR)}</td>
+            <td style="text-align:center;">
+              <div class="row-actions">
+                <button class="action-btn" title="Inspect full saved metrics in INR" onclick="viewRecordDetails(${it.id})">
+                  Details
+                </button>
+                <button class="action-btn del-btn" title="Delete record permanently" onclick="confirmDeleteSingle(${it.id}, '${escapeJs(it.product_name)}')">
+                  Delete
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // --- 1-Click Purchase Order CSV Export (Calculated in INR ₹) ---
+    function exportPurchaseOrderCSV() {
+      if (!cachedHistoryItems || cachedHistoryItems.length === 0) {
+        showToast("No records available to export.", "error");
+        return;
+      }
+
+      const poItems = cachedHistoryItems.filter(i => i.suggested_order > 0 || i.stockout_risk === 'HIGH' || i.stockout_risk === 'MEDIUM');
+      const itemsToExport = poItems.length > 0 ? poItems : cachedHistoryItems;
+
+      const headers = [
+        "PO_Number",
+        "Record_ID",
+        "Stock_Code",
+        "Product_Name",
+        "Current_Stock_OnHand",
+        "Next_Day_Demand_Forecast",
+        "Days_Of_Cover",
+        "Supplier_Lead_Time_Days",
+        "Reorder_Point_ROP",
+        "Stockout_Risk",
+        "Suggested_Order_Qty",
+        "Est_Wholesale_Unit_Cost_INR",
+        "Total_PO_Value_INR",
+        "Created_At"
+      ];
+
+      const poNumber = `PO-IND-${new Date().toISOString().slice(0, 10).replace(/-/g, '')}-${Math.floor(100 + Math.random() * 900)}`;
+
+      const rows = itemsToExport.map(it => {
+        const stockInt = Math.max(0, Math.round(Number(it.current_stock)));
+        const nextDayInt = Math.max(1, Math.round(Number(it.forecast_next_day)));
+        const ropInt = Math.max(1, Math.round(Number(it.reorder_point)));
+        const suggestedInt = Math.max(0, Math.round(Number(it.suggested_order)));
+        const doc = stockInt <= 0 ? 0 : Math.max(1, Math.round(stockInt / nextDayInt));
+        const unitCostINR = Math.round(getEstimatedUnitCostINR(it.product_name));
+        const totalCostINR = Math.round(suggestedInt * unitCostINR);
+        return [
+          poNumber,
+          it.id,
+          it.stock_code,
+          `"${it.product_name.replace(/"/g, '""')}"`,
+          stockInt,
+          nextDayInt,
+          doc,
+          Math.round(Number(it.lead_time_days)),
+          ropInt,
+          it.stockout_risk,
+          suggestedInt,
+          `₹${unitCostINR}`,
+          `₹${totalCostINR}`,
+          `"${it.created_at}"`
+        ].join(",");
+      });
+
+      const csvContent = "data:text/csv;charset=utf-8,\uFEFF" + [headers.join(","), ...rows].join("\n");
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement("a");
+      link.setAttribute("href", encodedUri);
+      link.setAttribute("download", `Purchase_Order_INR_${new Date().toISOString().slice(0, 10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      showToast(`Exported ${itemsToExport.length} replenishment item(s) to CSV in INR (₹)!`, "success");
+    }
+
+    // --- Interactive Reload to Predictor ---
+    function loadRecordToPredictor(product, stockCode, currentStock, leadTime) {
+      document.getElementById("productInput").value = product;
+      document.getElementById("stockCodeInput").value = stockCode;
+      document.getElementById("onHandInput").value = currentStock;
+      if (leadTime) {
+        document.getElementById("leadTimeRange").value = leadTime;
+        updateLeadTimeDisplay(leadTime);
+      }
+      showToast(`Loaded "${product}" into prediction engine`, "success");
+      const section = document.getElementById("prediction-section");
+      section.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function renderPagination(page, pages, total, limit) {
+      currentPage = page;
+      totalPages = pages;
+
+      const start = total === 0 ? 0 : (page - 1) * limit + 1;
+      const end = Math.min(page * limit, total);
+      document.getElementById("paginationInfo").textContent = `Showing ${start}–${end} of ${total} records`;
+      document.getElementById("pageIndicator").textContent = `Page ${page} of ${pages}`;
+
+      document.getElementById("btnPrevPage").disabled = page <= 1;
+      document.getElementById("btnNextPage").disabled = page >= pages;
+    }
+
+    function prevPage() {
+      if (currentPage > 1) loadHistory(currentPage - 1);
+    }
+    function nextPage() {
+      if (currentPage < totalPages) loadHistory(currentPage + 1);
+    }
+
+    // --- Bulk Selection & Deletions ---
+    function toggleSelectAll(master) {
+      const boxes = document.querySelectorAll(".record-chk");
+      boxes.forEach(b => b.checked = master.checked);
+      updateBulkDeleteButton();
+    }
+
+    function updateBulkDeleteButton() {
+      const checkedBoxes = document.querySelectorAll(".record-chk:checked");
+      const count = checkedBoxes.length;
+      const btn = document.getElementById("btnBulkDelete");
+      document.getElementById("selectedCount").textContent = count;
+
+      if (count > 0) {
+        btn.classList.remove("hidden");
+      } else {
+        btn.classList.add("hidden");
+      }
+    }
+
+    function confirmBulkDelete() {
+      const checkedBoxes = document.querySelectorAll(".record-chk:checked");
+      const ids = Array.from(checkedBoxes).map(b => parseInt(b.value, 10));
+      if (ids.length === 0) return;
+
+      itemToDelete = { type: 'bulk', ids: ids };
+      document.getElementById("deleteModalMessage").innerHTML = `
+        Permanently delete <strong>${ids.length} selected record(s)</strong> from MySQL? This cannot be undone.
+      `;
+      document.getElementById("deleteModal").classList.add("open");
+    }
+
+    function confirmDeleteSingle(id, product) {
+      itemToDelete = { type: 'single', id: id };
+      document.getElementById("deleteModalMessage").innerHTML = `
+        Permanently delete prediction record <strong>#${id} (${escapeHtml(product)})</strong> from MySQL?
+      `;
+      document.getElementById("deleteModal").classList.add("open");
+    }
+
+    function closeDeleteModal() {
+      document.getElementById("deleteModal").classList.remove("open");
+      itemToDelete = null;
+    }
+
+    async function executeDelete() {
+      if (!itemToDelete) return;
+      const btn = document.getElementById("btnConfirmDelete");
+      btn.disabled = true;
+      btn.textContent = "Deleting...";
+
+      try {
+        if (itemToDelete.type === 'single') {
+          const res = await fetch(`/api/history/${itemToDelete.id}`, { method: 'DELETE' });
+          if (!res.ok) throw new Error("Delete failed");
+          showToast(`Record #${itemToDelete.id} permanently deleted`, "success");
+        } else if (itemToDelete.type === 'bulk') {
+          const res = await fetch('/api/history/bulk-delete', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ids: itemToDelete.ids })
+          });
+          if (!res.ok) throw new Error("Bulk delete failed");
+          const data = await res.json();
+          showToast(`Deleted ${data.deleted_count} records`, "success");
+        }
+
+        closeDeleteModal();
+        loadDashboardStats();
+        loadHistory(currentPage);
+      } catch (err) {
+        console.error("Delete execution error:", err);
+        showToast(err.message, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Permanently Delete";
+      }
+    }
+
+    // --- View Saved Record Details Modal in INR ---
+    async function viewRecordDetails(recordId) {
+      try {
+        const res = await fetch(`/api/history/${recordId}`);
+        if (!res.ok) throw new Error("Record not found");
+        const rec = await res.json();
+        populateAndOpenModal(rec);
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    }
+
+    function openDetailsModalCurrent() {
+      if (currentPredictionRecord) {
+        populateAndOpenModal(currentPredictionRecord);
+      }
+    }
+
+    function populateAndOpenModal(rec) {
+      document.getElementById("modalProductTitle").textContent = rec.product_name;
+      document.getElementById("modalRecordId").textContent = `#${rec.id}`;
+      document.getElementById("modalCreatedAt").textContent = new Date(rec.created_at).toLocaleString('en-IN');
+      document.getElementById("modalMethod").textContent = (rec.forecast_method || "Precomputed Stock Model").replace(/SKU/g, "Stock");
+
+      const badge = document.getElementById("modalRiskBadge");
+      badge.className = `risk-badge badge-${rec.stockout_risk}`;
+      badge.textContent = rec.stockout_risk;
+
+      const suggestedInt = Math.max(0, Math.round(Number(rec.suggested_order)));
+
+      document.getElementById("modalProduct").textContent = rec.product_name;
+      document.getElementById("modalStockCode").textContent = rec.stock_code;
+      document.getElementById("modalCurrentStock").textContent = `${Math.max(0, Math.round(Number(rec.current_stock)))} units`;
+      document.getElementById("modalLeadDays").textContent = `${Math.max(1, Math.round(Number(rec.lead_time_days)))} days`;
+      document.getElementById("modalForecastDate").textContent = rec.forecast_date;
+
+      document.getElementById("modalNextDay").textContent = Math.max(1, Math.round(Number(rec.forecast_next_day)));
+      document.getElementById("modal7Days").textContent = Math.max(1, Math.round(Number(rec.forecast_7_days)));
+      document.getElementById("modalSaleProb").textContent = `${Math.max(1, Math.round(Number(rec.sale_probability) * 100))}%`;
+      document.getElementById("modalLeadDemand").textContent = Math.max(1, Math.round(Number(rec.lead_time_demand)));
+      document.getElementById("modalSafetyStock").textContent = Math.max(1, Math.round(Number(rec.safety_stock)));
+      document.getElementById("modalReorderPoint").textContent = Math.max(1, Math.round(Number(rec.reorder_point)));
+      document.getElementById("modalSuggestedOrder").textContent = `${suggestedInt} units`;
+
+      // Estimated PO in INR
+      const unitCostINR = getEstimatedUnitCostINR(rec.product_name);
+      const estCostINR = suggestedInt * unitCostINR;
+      document.getElementById("modalEstimatedCost").textContent = formatINR(estCostINR);
+
+      document.getElementById("detailsModal").classList.add("open");
+    }
+
+    function closeDetailsModal() {
+      document.getElementById("detailsModal").classList.remove("open");
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function escapeJs(str) {
+      if (!str) return "";
+      return String(str).replace(/'/g, "\\'");
+    }
+  </script>
+</body>
+</html>
