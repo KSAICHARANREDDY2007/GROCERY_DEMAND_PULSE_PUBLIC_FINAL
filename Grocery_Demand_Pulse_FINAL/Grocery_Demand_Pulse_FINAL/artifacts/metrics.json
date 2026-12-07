@@ -1,0 +1,55 @@
+{
+  "best_regressor": "Linear Regression",
+  "regression": {
+    "Linear Regression": {
+      "MAE": 1.9347120010860315,
+      "RMSE": 8.33995956099653
+    },
+    "Same as yesterday": {
+      "MAE": 2.0891972130190424,
+      "RMSE": 9.43801707042393
+    },
+    "Historical average": {
+      "MAE": 1.8190278745093815,
+      "RMSE": 8.422635809288444
+    }
+  },
+  "validation_regression": {
+    "Linear Regression": {
+      "MAE": 1.596246201907476,
+      "RMSE": 5.312624407306563
+    },
+    "Decision Tree (depth 3)": {
+      "MAE": 1.6667523612097703,
+      "RMSE": 6.004226834645543
+    }
+  },
+  "classification": {
+    "Accuracy": 0.4486571879936809,
+    "Precision": 0.29195402298850576,
+    "Recall": 0.7559523809523809,
+    "F1": 0.42122719734660036,
+    "Baseline accuracy (always 'no sale')": 0.7345971563981043
+  },
+  "data": {
+    "rows": 2415,
+    "products": 866,
+    "observed_dates": 19,
+    "first_date": "2026-10-31",
+    "last_date": "2026-11-19",
+    "forecast_date": "2026-11-20"
+  },
+  "methodology": {
+    "test_days": 3,
+    "validation_days": 3,
+    "sku_eligibility_min_sale_days": 3,
+    "test_backtest": "recursive; actual test quantities are not fed back",
+    "uncertainty_source": "validation residual standard deviation; test residuals excluded"
+  },
+  "limitations": [
+    "Short 19-observed-date history",
+    "2026-11-09 is absent from source and is not assumed to be a zero-sales day",
+    "Forecasts begin the day after the latest source date; refresh source data before live use",
+    "Inventory may be simulated by the application when no stock input is supplied"
+  ]
+}

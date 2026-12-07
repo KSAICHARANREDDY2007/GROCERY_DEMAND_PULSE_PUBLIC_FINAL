@@ -1,0 +1,14 @@
+date,product,quantity,amount,historical_median,quantity_ratio,unit_amount_ratio,assessment,review_category
+2026-11-17,Krushi Phool Makhana 50 GM,120.0,116.4,1.0,120.0,0.0007563352826510722,High-priority manual review,Severe unit-value mismatch
+2026-11-17,Maggi Noodles 280g,97.0,928.72,1.0,97.0,0.01126403881140085,High-priority manual review,Severe unit-value mismatch
+2026-11-17,Maggi Noodles 420g,96.0,120.96,1.0,96.0,0.0008689655172413794,High-priority manual review,Severe unit-value mismatch
+2026-11-17,Krushi Mix Lentils 500 Gms,80.0,72.8,1.0,80.0,0.0007583333333333333,High-priority manual review,Severe unit-value mismatch
+2026-11-17,Krushi Mung Whole 500 gms,72.0,71.28,1.0,72.0,0.001523076923076923,High-priority manual review,Severe unit-value mismatch
+2026-11-17,Krushi Toor Dal 500 Gms,72.0,67.68,1.0,72.0,0.0008545454545454546,High-priority manual review,Severe unit-value mismatch
+2026-11-17,Krushi Chick Peas B 1 KG,60.0,111.6,1.0,60.0,0.00124,High-priority manual review,Severe unit-value mismatch
+2026-11-17,Krushi Mung Whole 1 kgs,60.0,111.6,1.0,60.0,0.0017222222222222222,High-priority manual review,Severe unit-value mismatch
+2026-11-17,Krushi Red lentils 500 GM,49.0,837.44,1.0,49.0,0.021363265306122453,High-priority manual review,Severe unit-value mismatch
+2026-11-17,Krushi Toor Dal 1 kg,60.0,106.8,2.0,30.0,0.0008922305764411028,High-priority manual review,Severe unit-value mismatch
+2026-11-17,Krushi Chana Dal 1 kg,49.0,1461.44,2.0,24.5,0.02367087787495951,High-priority manual review,Severe unit-value mismatch
+2026-11-17,Fortune Mustard Oil 1ltr,60.0,144.0,12.0,5.0,0.0011450381679389313,High-priority manual review,Severe unit-value mismatch
+2026-11-17,Krushi Urid Black 1 KG,100.0,188.0,20.0,5.0,0.0012129032258064516,High-priority manual review,Severe unit-value mismatch

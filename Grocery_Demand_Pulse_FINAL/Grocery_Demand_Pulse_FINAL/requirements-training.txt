@@ -1,0 +1,7 @@
+-r requirements.txt
+jupyter
+ipykernel
+nbclient
+nbformat
+matplotlib
+scikit-learn
